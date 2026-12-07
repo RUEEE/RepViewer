@@ -24,7 +24,7 @@ Thanks to the following projects:
 
 # RepViewer
 
-RepViewer 是一个面向东方 Project 录像文件（`.rpy`）的 Windows 查看器。当前版本为 **1.5.1.0**。
+RepViewer 是一个面向东方 Project 录像文件（`.rpy`）的 Windows 查看器。当前版本为 **1.5.2.0**。
 
 ## 功能
 
@@ -38,6 +38,11 @@ RepViewer 是一个面向东方 Project 录像文件（`.rpy`）的 Windows 查�
 - 支持中文/英文 YAML 展示配置、100%～200% 界面缩放以及插件开关。
 
 ## 更新记录
+
+### 1.5.2.0（2026-12-08）
+
+- 修复 TH20 缩略图主石固定显示 R1 的问题。Shell 改读录像的主石字段 `Equip0Type`（总体 `+0xDC`），没有对应图片时不再回退到 R1。实测 `th20_01.rpy`、`th20_02.rpy`、`th20_03.rpy` 分别选用 Y2、R1、Y1。
+- 修复 TH09.5 缩略图误报。解析器原先把按键区长度当成整段长度；现在分别读取按键和 FPS 的声明长度。`th95_ud000T.rpy` 可完整读取 2,710 帧和 91 个 FPS 样本，不再触发 `Error.png`。真正截断时仍会告警，并保留可读数据。
 
 ### 1.5.1.0（2026-12-07）
 
@@ -140,7 +145,7 @@ dotnet msbuild .\RepViewer.Portable.proj -t:Publish
 
 # RepViewer (English)
 
-RepViewer is a Windows viewer for Touhou Project replay files (`.rpy`). The current version is **1.5.1.0**.
+RepViewer is a Windows viewer for Touhou Project replay files (`.rpy`). The current version is **1.5.2.0**.
 
 ## Features
 
@@ -154,6 +159,11 @@ RepViewer is a Windows viewer for Touhou Project replay files (`.rpy`). The curr
 - Supports Chinese/English YAML presentation, 100%–200% interface scaling, and configurable plugins.
 
 ## Changelog
+
+### 1.5.2.0 (2026-12-08)
+
+- Fixed TH20 thumbnails showing R1 for every replay. The Shell now reads the recorded main stone from `Equip0Type` (general header `+0xDC`) and omits the overlay when no matching image exists. Verified Y2, R1, and Y1 with `th20_01.rpy`, `th20_02.rpy`, and `th20_03.rpy` respectively.
+- Fixed false error badges on TH09.5 replays. Instead of treating the input byte count as the entire section length, the parser now uses the separate declared input and FPS lengths. `th95_ud000T.rpy` yields all 2,710 frames and 91 FPS samples without an error badge. Truncation still raises a warning and preserves readable data.
 
 ### 1.5.1.0 (2026-12-07)
 

@@ -61,7 +61,12 @@ internal sealed record ShellMetadata(string Game, string Name, string Difficulty
         else if (game == "th165") { character = "Usami.png"; lowerLeft = $"{Number("Day")}-{Number("Scene")}"; label = null; }
         else if (game == "th16") special = new[] { "Season_Spring.png", "Season_Summer.png", "Season_Autumn.png", "Season_Winter.png", "Season_Full.png" }.ElementAtOrDefault(shot);
         else if (game == "th17") special = new[] { "Ghost_Wolf.png", "Ghost_Otter.png", "Ghost_Eagle.png" }.ElementAtOrDefault(shot);
-        else if (game == "th20") special = new[] { "Stone_R1.png", "Stone_R2.png", "Stone_B1.png", "Stone_B2.png", "Stone_Y1.png", "Stone_Y2.png", "Stone_G1.png", "Stone_G2.png" }.ElementAtOrDefault(Number("ShotType1"));
+        else if (game == "th20")
+        {
+            // Equip0Type replaced the legacy ShotType1 field. A missing field is not stone 0.
+            if (Node("Equip0Type")?.RawValue is uint stone && stone < 8)
+                special = new[] { "Stone_R1.png", "Stone_R2.png", "Stone_B1.png", "Stone_B2.png", "Stone_Y1.png", "Stone_Y2.png", "Stone_G1.png", "Stone_G2.png" }[stone];
+        }
         return new ShellMetadata(game, name, difficulty, character, label, special, lowerLeft,
             replay.Issues.Any(issue => issue.Severity is ReplayIssueSeverity.Warning or ReplayIssueSeverity.Error));
     }

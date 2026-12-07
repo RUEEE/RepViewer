@@ -1256,8 +1256,8 @@ public unsafe struct Th95Stage
 {
     public uint _unk_Unknown00;                   // +0x00
     public uint _UnusedFrameCount;                // +0x04
-    public uint PackedLength;                     // +0x08
-    public uint _unk_Unknown0c;                   // +0x0c
+    public uint _KeyDataLength;                   // +0x08 (bytes)
+    public uint _FpsDataLength;                   // +0x0c (bytes)
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -1722,7 +1722,7 @@ internal abstract class ModernFormat<THeader, TStage> : ReplayFormat<THeader, TS
     protected virtual int FrameCount(TStage stageHeader) => ReplayLayoutFields.FrameCount(stageHeader);
     protected virtual int PackedStageLength(TStage stageHeader) => ReplayLayoutFields.PackedLength(stageHeader);
 
-    private ReplayDocument ParseDecoded(byte[] data, ReadOnlySpan<byte> original)
+    protected virtual ReplayDocument ParseDecoded(byte[] data, ReadOnlySpan<byte> original)
     {
         var header = ReadHeader(data);
         var count = StageCount(header);
@@ -1809,7 +1809,7 @@ internal abstract class ModernFormat<THeader, TStage> : ReplayFormat<THeader, TS
     }
 
     // Default contiguous stage frame layout used by TH10-TH18/TH20 normal stages.
-    // TH09.5/TH16.5 override this because their frame area starts at a non-standard offset.
+    // Formats with a nonstandard input stride or offset can override this layout.
     public virtual bool TryReadSpecialFrameLayout(byte[] decoded, int stageOffset, TStage stageHeader, out int frameCount, out int packedLength, out int replayOffset, out int stride)
     {
         frameCount = packedLength = replayOffset = stride = 0;
@@ -1827,10 +1827,12 @@ internal abstract class ModernFormat<THeader, TStage> : ReplayFormat<THeader, TS
 
     // Default modern key stream used by TH11-TH18 and TH09.5/TH12.5/TH16.5.
     // TH10 and TH20 override because their press/release state transitions differ.
+    protected virtual bool HasKeyTerminator => true;
+
     public virtual ReplayKeyFrames ReadKeys(ReadOnlySpan<byte> data, int frameCount, int stride)
     {
         var storedFrameCount = frameCount;
-        if (frameCount > 0 && (stride == 6 ? ReplayDecoder.U32(data, (frameCount - 1) * stride) : ReplayDecoder.U24(data, (frameCount - 1) * stride)) is 0xffffff or 0xffffffff)
+        if (HasKeyTerminator && frameCount > 0 && (stride == 6 ? ReplayDecoder.U32(data, (frameCount - 1) * stride) : ReplayDecoder.U24(data, (frameCount - 1) * stride)) is 0xffffff or 0xffffffff)
             frameCount--;
         var rawKeys = new List<short>(frameCount);
         var normalized = new List<ReplayKey>(frameCount);
@@ -2014,10 +2016,39 @@ internal sealed class Th095Format : ModernFormat<Th95Header, Th95Stage>
 {
     public override string Version => "TH09.5";
     protected override IReplayDecoder Decoder { get; } = new ModernReplayDecoder(base1: 0xaa, block2: 0x80, base2: 0x3d, add2: 0x7a);
-    public override bool TryReadSpecialFrameLayout(byte[] decoded, int stageOffset, Th95Stage stageHeader, out int frameCount, out int packedLength, out int replayOffset, out int stride)
+    protected override bool HasKeyTerminator => false;
+
+    protected override ReplayDocument ParseDecoded(byte[] data, ReadOnlySpan<byte> original)
     {
-        packedLength = ReplayLayoutFields.PackedLength(stageHeader); frameCount = packedLength / 6 - 2; replayOffset = stageOffset + Unsafe.SizeOf<Th95Stage>(); stride = 6;
-        return true;
+        const int stride = 6;
+        var header = ReadHeader(data);
+        var stageOffset = Unsafe.SizeOf<Th95Header>();
+        var stageHeader = ReadStageHeader(data.AsSpan(stageOffset));
+        var keyOffset = stageOffset + Unsafe.SizeOf<Th95Stage>();
+
+        // Both lengths describe payload bytes only. The FPS stream follows the entire declared key region.
+        var keyBytes = Math.Min((long)stageHeader._KeyDataLength, data.Length - keyOffset);
+        var frameCount = (int)(keyBytes / stride);
+        if (frameCount > 2_000_000) throw new InvalidDataException($"Implausible TH09.5 frame count: {frameCount}.");
+        var keys = ReadKeys(data.AsSpan(keyOffset, (int)keyBytes), frameCount, stride);
+        var fpsOffset = (int)Math.Min((long)keyOffset + stageHeader._KeyDataLength, data.Length);
+        var fpsBytes = (int)Math.Min((long)stageHeader._FpsDataLength, data.Length - fpsOffset);
+        var rawFps = data.AsSpan(fpsOffset, fpsBytes).ToArray().ToList();
+        var replay = CreatePropertySet(header, [new ReplayStage
+        {
+            StageId = 1,
+            Fields = new Dictionary<string, object?>(),
+            RawKeys = keys.RawKeys,
+            Keys = keys.NormalizedKeys,
+            RawFps = rawFps,
+            Fps = rawFps.Select(value => (byte)(value & 0x7f)).ToList(),
+            RawHeader = stageHeader,
+            DecodedOffset = stageOffset
+        }], original);
+        if (keyBytes != stageHeader._KeyDataLength || keyBytes % stride != 0 || fpsBytes != stageHeader._FpsDataLength)
+            replay.Issues.Add(new ReplayIssue("stage-length-boundary", ReplayIssueSeverity.Warning,
+                $"Stage 1 declares {stageHeader._KeyDataLength} key bytes and {stageHeader._FpsDataLength} FPS bytes; read {frameCount} complete frames and {fpsBytes} FPS samples.", stageOffset));
+        return replay;
     }
     protected override ReplayKey Normalize(ushort inputState, uint payload)
     {
