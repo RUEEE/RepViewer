@@ -29,7 +29,7 @@ fields:
   Piv:
     label: 夜点
     format: number
-  Time: 时间
+  ExtendCount: 蓝点奖残次数
   StageTimePass:
     label: 时刻
     values:

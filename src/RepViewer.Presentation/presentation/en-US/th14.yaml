@@ -12,7 +12,6 @@ fields:
       1: B
   NormalFragmentCount: Normal reward count
   ScoreFromPoc: ScoreFromPoc
-  PocCount: PocCount
   Power:
     label: Power
     format: decimal

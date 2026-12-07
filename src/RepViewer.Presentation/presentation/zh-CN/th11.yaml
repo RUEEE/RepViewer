@@ -1,4 +1,12 @@
 fields:
+  WeaponMode:
+    label: 魔理沙 B 火力模式
+    values:
+      0: 火
+      1: 水
+      2: 木
+      3: 金
+      4: 土
   Character:
     label: 角色
     values:

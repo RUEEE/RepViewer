@@ -1,4 +1,12 @@
 fields:
+  WeaponMode:
+    label: Marisa B weapon mode
+    values:
+      0: FIRE
+      1: WATER
+      2: WOOD
+      3: METAL
+      4: EARTH
   Character:
     label: Character
     values:

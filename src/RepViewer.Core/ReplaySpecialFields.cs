@@ -24,7 +24,7 @@ internal static class ReplaySpecialFields
     {
         if (SpellTimeLayouts.TryGetValue(formatId, out var layout))
         {
-            var raw = ReadInt32Array(header, layout.Offset, 20);
+            var raw = ReadInt32Array(header, layout.Offset, formatId is "TH12" or "TH13" ? 21 : 20);
             var semantic = new List<ReplaySpellTime>();
             foreach (var value in raw)
             {
@@ -51,6 +51,12 @@ internal static class ReplaySpecialFields
                 ? Math.Floor(rawPower / divisor * 100m) / 100m
                 : decimal.Round(rawPower / divisor, 2, MidpointRounding.AwayFromZero);
             fields["Power"] = new SemanticField(semantic, rawPower, "Power", 0x10);
+        }
+
+        if (formatId == "TH11" && HeaderUInt(replayHeader, "Character") == 1 && HeaderUInt(replayHeader, "ShotType") == 1)
+        {
+            var mode = ReadInt32(header, 0x38);
+            fields["WeaponMode"] = new SemanticField(mode, mode, "_WeaponMode", 0x38);
         }
 
 

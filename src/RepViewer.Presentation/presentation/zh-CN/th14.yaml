@@ -12,7 +12,6 @@ fields:
       1: B
   NormalFragmentCount: 普通奖励次数
   ScoreFromPoc: ScoreFromPoc
-  PocCount: PocCount
   Power:
     label: 灵力
     format: decimal

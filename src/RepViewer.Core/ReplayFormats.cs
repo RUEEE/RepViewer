@@ -274,14 +274,13 @@ public unsafe struct Th07Header
     public fixed byte _unk_Unknown00[2];          // +0x00
     public byte Character;                        // +0x02
     public byte Rank;                             // +0x03
-    public fixed byte Date[5];                    // +0x04
-    public byte _unk_Unknown09;                   // +0x09
-    public fixed byte Name[8];                    // +0x0a
-    public byte _unk_Unknown12;                   // +0x12
-    public fixed byte _unk_Unknown13[1];          // +0x13
-    public uint _unk_Unknown13_d1;                // +0x14
+    public fixed byte Date[6]; // +0x04
+    public fixed byte Name[12]; // +0x0a
+    public ushort _ReplayVersion; // +0x16
     public uint Score;                            // +0x18
-    public fixed uint _unk_Unknown1c[0x17];       // +0x1c
+    public fixed byte _Configuration[56]; // +0x1c
+    public fixed uint _unk_Unknown54[8]; // +0x54
+    public float _SlowRate2; // +0x74
     public float SlowRate;                        // +0x78
 }
 
@@ -294,14 +293,14 @@ public unsafe struct Th07StageHeader
     public uint CherryMax;                        // +0x0c
     public uint CherryPlus;                       // +0x10
     public uint Graze;                            // +0x14
-    public uint _unk_Unknown18;                   // +0x18
+    public uint ExtendCount; // +0x18
     public uint PointExtent;                      // +0x1c (thhylR)
-    public fixed byte _unk_Unknown18_b1[2];       // +0x20
+    public ushort Rng; // +0x20
     public byte Power;                            // +0x22
     public byte Lives;                            // +0x23
     public byte Bombs;                            // +0x24
     public byte StageRank;                        // +0x25 (thhylR)
-    public byte _unk_Unknown26;                   // +0x26
+    public byte PowerItemCountForScore; // +0x26
     public byte SpellCount;                       // +0x27 (thhylR)
     public uint _unk_Unknown25_d1;                // +0x28
 }
@@ -309,20 +308,24 @@ public unsafe struct Th07StageHeader
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
 public unsafe struct Th08Header
 {
-    public fixed byte _unk_Unknown00[2];          // +0x00
+    public byte _unk_Unknown0; // +0x00
+    public byte _MinorVersion; // +0x01
     public byte Character;                        // +0x02
     public byte Rank;                             // +0x03
-    public fixed byte Date[5];                    // +0x04
-    public byte _unk_Unknown09;                   // +0x09
+    public fixed byte Date[6]; // +0x04
     public fixed byte Name[8];                    // +0x0a
-    public fixed byte _unk_Unknown12[2];          // +0x12
+    public byte _unk_Unknown12; // +0x12
+    public byte StagePractice; // +0x13
     public short SpellNumber;                     // +0x14 (thhylR)
-    public fixed byte _unk_Unknown16[0x32];       // +0x16
+    public fixed byte SpellName[48]; // +0x16
+    public ushort _MajorVersion; // +0x46
     public int Score;                             // +0x48 (stored in tens)
-    public fixed byte _unk_Unknown4c[0x26];       // +0x4c
+    public fixed byte _ConfigurationBeforeShotSlow[38]; // +0x4c
     public byte ShotSlow;                         // +0x72 (boolean flag)
-    public fixed byte _unk_Unknown73[0x3d];       // +0x73
+    public fixed byte _ConfigurationAfterShotSlow[21]; // +0x73
+    public fixed uint _unk_Unknown88[10]; // +0x88
     public float SlowRate;                        // +0xb0
+    public sbyte ClearState; // +0xb4
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -331,16 +334,16 @@ public unsafe struct Th08StageHeader
     public uint Score;                            // +0x00
     public uint PointItems;                       // +0x04
     public uint Graze;                            // +0x08
-    public uint Time;                             // +0x0c
+    public uint ExtendCount;                      // +0x0c
     public uint PointExtent;                      // +0x10 (thhylR)
     public uint Piv;                              // +0x14
     public short YoukaiRate;                      // +0x18 (hundredths of a percent)
-    public ushort _unk_Unknown1a;                 // +0x1a
+    public ushort Rng; // +0x1a
     public byte Power;                            // +0x1c
     public byte Lives;                            // +0x1d
     public byte Bombs;                            // +0x1e
     public byte StageRank;                        // +0x1f
-    public byte _unk_Unknown20;                   // +0x20
+    public byte PowerItemCountForScore; // +0x20
     public byte SpellCount;                       // +0x21
     public byte StageTimePass;                    // +0x22
     public byte _unk_Unknown23;                   // +0x23
@@ -354,19 +357,29 @@ public unsafe struct Th09Header
     public fixed byte _unk_Unknown0c[2];          // +0x0c
     public fixed byte Name[9];                    // +0x0e
     public byte Rank;                             // +0x17
+    public uint _unk_Unknown18; // +0x18
+    public fixed byte _Configuration[204]; // +0x1c
+    public fixed uint _unk_Unknowne8[15]; // +0xe8
+    public byte GameMode; // +0x124
+    public byte VersusMode; // +0x125
+    public byte PlayerHealthP1; // +0x126
+    public byte PlayerHealthP2; // +0x127
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
 public unsafe struct Th09StageHeader
 {
     public uint Score;                            // +0x00
-    public ushort Pair;                           // +0x04
+    public ushort Rng; // +0x04
     public byte Character;                        // +0x06
     public byte _PlayerType;                      // +0x07 (human/AI role; emitted as P1/P2)
     public byte Lives;                            // +0x08
     public sbyte Place;                           // +0x09
-    public fixed byte _unk_Unknown0a[2];          // +0x0a
-    public fixed uint _unk_Unknown0c[5];          // +0x0c
+    public ushort CpuLevel; // +0x0a
+    public byte Background; // +0x0c
+    public fixed byte _unk_Unknownd[3]; // +0x0d
+    public uint ExtendCount; // +0x10
+    public fixed uint _unk_Unknown14[3]; // +0x14
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -375,14 +388,27 @@ public unsafe struct Th10Header
     public fixed byte Name[0xc];                  // +0x00
     public uint Timestamp;                        // +0x0c
     public uint TotalScore;                       // +0x10
-    public fixed uint _unk_Unknown14[0xd];        // +0x14
+    public int _ConfigVersion; // +0x14
+    public fixed ushort _ConfigKeys[9]; // +0x18
+    public ushort _ConfigAxisX; // +0x2a
+    public ushort _ConfigAxisY; // +0x2c
+    public byte _ConfigColorDepth; // +0x2e
+    public byte _ConfigMusic; // +0x2f
+    public byte _ConfigSoundEffects; // +0x30
+    public byte _ConfigWindowed; // +0x31
+    public byte _ConfigFrameSkip; // +0x32
+    public byte _unk_Unknown33; // +0x33
+    public sbyte _ConfigMusicVolume; // +0x34
+    public sbyte _ConfigEffectsVolume; // +0x35
+    public fixed byte _unk_Unknown36[14]; // +0x36
+    public uint _ConfigDisplayFlags; // +0x44
     public float SlowRate;                        // +0x48
     public uint StageCount;                       // +0x4c
     public uint Character;                        // +0x50
     public uint ShotType;                         // +0x54
     public uint Rank;                             // +0x58
     public uint Clear;                            // +0x5c
-    public uint _unk_Unknown60;                   // +0x60
+    public int ScoreUnits; // +0x60
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -431,8 +457,7 @@ public unsafe struct Th11Header
 public unsafe struct Th12Header
 {
     public fixed byte Name[0xc];                  // +0x00
-    public uint Timestamp;                        // +0x0c
-    public uint _unk_Unknown10;                   // +0x10
+    public long Timestamp; // +0x0c
     public uint TotalScore;                       // +0x14
     public fixed uint _unk_Unknown18[0xf];        // +0x18
     public float SlowRate;                        // +0x54
@@ -441,7 +466,7 @@ public unsafe struct Th12Header
     public uint ShotType;                         // +0x60
     public uint Rank;                             // +0x64
     public uint Clear;                            // +0x68
-    public uint _unk_Unknown6c;                   // +0x6c
+    public int Continues; // +0x6c
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -464,7 +489,9 @@ public unsafe struct Th128Header
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
 public unsafe struct Th13Header
 {
-    public fixed byte Name[0xc];                  // +0x00
+    public fixed byte Name[10]; // +0x00
+    public byte ReplayModeFlags; // +0x0a
+    public byte _unk_Unknownb; // +0x0b
     public uint Timestamp;                        // +0x0c
     public uint _unk_Unknown10;                   // +0x10
     public uint TotalScore;                       // +0x14
@@ -475,13 +502,16 @@ public unsafe struct Th13Header
     public uint ShotType;                         // +0x60
     public uint Rank;                             // +0x64
     public uint Clear;                            // +0x68
-    public fixed uint _unk_Unknown6c[2];          // +0x6c
+    public uint _unk_Unknown6c; // +0x6c
+    public int SelectedSpellId; // +0x70
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
 public unsafe struct Th14Header
 {
-    public fixed byte Name[0xc];                  // +0x00
+    public fixed byte Name[10]; // +0x00
+    public byte ReplayModeFlags; // +0x0a
+    public byte _unk_Unknownb; // +0x0b
     public uint Timestamp;                        // +0x0c
     public uint _unk_Unknown10;                   // +0x10
     public uint TotalScore;                       // +0x14
@@ -492,7 +522,8 @@ public unsafe struct Th14Header
     public uint ShotType;                         // +0x80
     public uint Rank;                             // +0x84
     public uint Clear;                            // +0x88
-    public fixed uint _unk_Unknown8c[2];          // +0x8c
+    public uint _unk_Unknown8c; // +0x8c
+    public int SpellPracticeId; // +0x90
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -521,8 +552,7 @@ public unsafe struct Th143Header
 public unsafe struct Th15Header
 {
     public fixed byte Name[0xc];                  // +0x00
-    public uint Timestamp;                        // +0x0c
-    public uint _unk_Unknown10;                   // +0x10
+    public long Timestamp; // +0x0c
     public uint TotalScore;                       // +0x14
     public fixed uint _unk_Unknown18[0x1b];       // +0x18
     public float SlowRate;                        // +0x84
@@ -531,7 +561,8 @@ public unsafe struct Th15Header
     public uint ShotType;                         // +0x90
     public uint Rank;                             // +0x94
     public uint Clear;                            // +0x98
-    public fixed uint _unk_Unknown9c[2];          // +0x9c
+    public int Continues; // +0x9c
+    public int SpellPracticeId; // +0xa0
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -556,8 +587,7 @@ public unsafe struct Th16Header
 public unsafe struct Th17Header
 {
     public fixed byte Name[0x10];                 // +0x00
-    public uint Timestamp;                        // +0x10
-    public uint _unk_Unknown14;                   // +0x14
+    public long Timestamp; // +0x10
     public uint TotalScore;                       // +0x18
     public fixed uint _unk_Unknown1c[0x19];       // +0x1c
     public float SlowRate;                        // +0x80
@@ -566,7 +596,8 @@ public unsafe struct Th17Header
     public uint ShotType;                         // +0x8c
     public uint Rank;                             // +0x90
     public uint Clear;                            // +0x94
-    public fixed uint _unk_Unknown98[2];          // +0x98
+    public int Continues; // +0x98
+    public int SpellPracticeId; // +0x9c
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -629,8 +660,8 @@ public unsafe struct Th20Header
     public uint _unk_Unknown0c;                   // +0x0c
     public uint Timestamp;                        // +0x10
     public uint _unk_Unknown14;                   // +0x14
-    public uint TotalScore;                       // +0x18
-    public fixed uint _unk_Unknown1c[0x2d];       // +0x1c
+    public ulong TotalScore; // +0x18
+    public fixed uint _unk_Unknown20[44]; // +0x20
     public float SlowRate;                        // +0xd0
     public uint StageCount;                       // +0xd4
     public uint Character;                        // +0xd8
@@ -705,10 +736,18 @@ public unsafe struct Th10Stage
     public uint Faith;                            // +0x14
     public uint FaithGauge;                       // +0x18
     public uint Lives;                            // +0x1c
-    public uint _unk_Unknown20;                   // +0x20
+    public int StageRank; // +0x20
     public int XPositionRaw;                      // +0x24
     public int YPositionRaw;                      // +0x28
-    public fixed uint _unk_Unknown2c[0x66];       // +0x2c
+    public fixed int _PlayerHistoryPosition[33 * 2]; // +0x2c (33 signed X/Y pairs)
+    public fixed int _OptionTargets[8]; // +0x134
+    public fixed int _OptionPositions[8]; // +0x154
+    public fixed int _OptionOffsets[8]; // +0x174
+    public fixed int _OptionFocusedOffsets[8]; // +0x194
+    public int ScoreUnits; // +0x1b4
+    public int ExtendIndex; // +0x1b8
+    public int Focused; // +0x1bc
+    public uint _StageFlags; // +0x1c0
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -723,9 +762,16 @@ public unsafe struct Th11Stage
     public uint Piv;                              // +0x14
     public ushort Lives;                          // +0x18
     public ushort LifePieces;                     // +0x1a
-    public fixed uint _unk_Unknown1c[6];          // +0x1c
+    public int StageRank; // +0x1c
+    public int XPositionRaw; // +0x20
+    public int YPositionRaw; // +0x24
+    public int Continues; // +0x28
+    public uint ExtendCount; // +0x2c
+    public int Focused; // +0x30
     public uint Graze;                            // +0x34
-    public fixed uint _unk_Unknown38[0x16];       // +0x38
+    public int _WeaponMode; // +0x38
+    public fixed int _SpellTimesRaw[20]; // +0x3c
+    public uint _unk_Unknown8c; // +0x8c
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -745,9 +791,13 @@ public unsafe struct Th12Stage
     public uint Ufo1;                             // +0x20
     public uint Ufo2;                             // +0x24
     public uint Ufo3;                             // +0x28
-    public fixed uint _unk_Unknown2c[6];          // +0x2c
+    public int StageRank; // +0x2c
+    public int XPositionRaw; // +0x30
+    public int YPositionRaw; // +0x34
+    public fixed uint _unk_Unknown38[3]; // +0x38
     public uint Graze;                            // +0x44
-    public fixed uint _unk_Unknown48[0x16];       // +0x48
+    public uint _unk_Unknown48; // +0x48
+    public fixed int _SpellTimesRaw[21]; // +0x4c
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -782,24 +832,30 @@ public unsafe struct Th13Stage
     public uint PackedLength;                     // +0x08
     public int XPositionRaw;                      // +0x0c
     public int YPositionRaw;                      // +0x10
-    public fixed uint _unk_Unknown14[2];          // +0x14
+    public int Character; // +0x14
+    public uint _unk_Unknown18; // +0x18
     public uint Score;                            // +0x1c
-    public fixed uint _unk_Unknown20[3];          // +0x20
+    public int Difficulty; // +0x20
+    public int Continues; // +0x24
+    public uint _unk_Unknown28; // +0x28
     public uint Graze;                            // +0x2c
-    public fixed uint _unk_Unknown30[2];          // +0x30
+    public int SelectedSpellId; // +0x30
+    public uint _unk_Unknown34; // +0x34
     public uint Piv;                              // +0x38
-    public fixed uint _unk_Unknown3c[2];          // +0x3c
+    public uint PivBase; // +0x3c
+    public uint PivMax; // +0x40
     public uint Power;                            // +0x44
-    public fixed uint _unk_Unknown48[2];          // +0x48
+    public uint PowerMax; // +0x48
+    public int PowerStep; // +0x4c
     public uint Lives;                            // +0x50
     public uint LifePieces;                       // +0x54
     public uint ExtentCount;                      // +0x58
     public uint Bombs;                            // +0x5c
     public uint BombPieces;                       // +0x60
     public uint Trance;                           // +0x64
-    public fixed uint _unk_Unknown68[2];          // +0x68
-    public fixed int _SpellTimesRaw[20];          // +0x70
-    public uint _unk_Unknownc0;                   // +0xc0
+    public uint _unk_Unknown68; // +0x68
+    public int Focused; // +0x6c
+    public fixed int _SpellTimesRaw[21]; // +0x70
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -811,15 +867,21 @@ public unsafe struct Th14Stage
     public uint PackedLength;                     // +0x08
     public int XPositionRaw;                      // +0x0c
     public int YPositionRaw;                      // +0x10
-    public fixed uint _unk_Unknown14[2];          // +0x14
+    public int Character; // +0x14
+    public int ShotType; // +0x18
     public uint Score;                            // +0x1c
-    public fixed uint _unk_Unknown20[3];          // +0x20
+    public int Difficulty; // +0x20
+    public int Continues; // +0x24
+    public int StageRank; // +0x28
     public uint Graze;                            // +0x2c
-    public fixed uint _unk_Unknown30[2];          // +0x30
+    public int SpellPracticeId; // +0x30
+    public int PointItems; // +0x34
     public uint Piv;                              // +0x38
-    public fixed uint _unk_Unknown3c[2];          // +0x3c
+    public uint PivMin; // +0x3c
+    public uint PivMax; // +0x40
     public uint Power;                            // +0x44
-    public fixed uint _unk_Unknown48[2];          // +0x48
+    public uint PowerMax; // +0x48
+    public int PowerStep; // +0x4c
     public uint Lives;                            // +0x50
     public uint LifePieces;                       // +0x54
     public uint ExtentCount;                      // +0x58
@@ -828,9 +890,9 @@ public unsafe struct Th14Stage
     public uint ScoreFromPoc;                     // +0x64
     public fixed uint _unk_Unknown68[6];          // +0x68
     public uint NormalFragmentCount;              // +0x80
-    public uint PocCount;                         // +0x84
+    public int Focused; // +0x84
     public fixed int _SpellTimesRaw[20];          // +0x88
-    public uint _unk_Unknownd8;                   // +0xd8
+    public uint _StageFlags; // +0xd8
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -851,11 +913,19 @@ public unsafe struct Th15Stage
     public ushort Rng;                            // +0x02
     public uint FrameCount;                       // +0x04
     public uint PackedLength;                     // +0x08
-    public fixed uint _unk_Unknown0c[9];          // +0x0c
+    public int XPositionRaw; // +0x0c
+    public int YPositionRaw; // +0x10
+    public int CurrentStage; // +0x14
+    public int StartingStage; // +0x18
+    public int Chapter; // +0x1c
+    public int StageFrame; // +0x20
+    public int RunClock; // +0x24
+    public int Character; // +0x28
+    public int ShotType; // +0x2c
     public uint Score;                            // +0x30
-    public uint Rank;                             // +0x34
+    public int Difficulty; // +0x34
     public uint Continues;                        // +0x38
-    public uint _unk_Unknown3c;                   // +0x3c
+    public int StageRank; // +0x3c
     public uint Graze;                            // +0x40
     public uint _GrazeChapter;                    // +0x44
     public uint _SpellPracticeId;                 // +0x48
@@ -868,13 +938,27 @@ public unsafe struct Th15Stage
     public uint Power;                            // +0x64
     public uint _PowerMax;                        // +0x68
     public uint _PowerLevelUp;                    // +0x6c
-    public uint _unk_Unknown70;                   // +0x70
+    public int CheckpointPower; // +0x70
     public uint Lives;                            // +0x74
     public uint LifePieces;                       // +0x78
     public uint _Extends;                         // +0x7c
     public uint Bombs;                            // +0x80
     public uint BombPieces;                       // +0x84
-    public fixed uint _unk_Unknown88[0x6c];       // +0x88
+    public int ChapterValue; // +0x88
+    public uint _unk_Unknown8c; // +0x8c
+    public int ChapterCount; // +0x90
+    public int _CollectionTimer; // +0x94
+    public fixed float _CollectionPosition[3]; // +0x98
+    public int AlternatingPieces; // +0xa4
+    public int ChapterEnemyTotal; // +0xa8
+    public int ChapterEnemiesDefeated; // +0xac
+    public fixed byte _MusicName[64]; // +0xb0
+    public fixed uint _unk_Unknownf0[50]; // +0xf0
+    public fixed int _StageDeaths[9]; // +0x1b8
+    public int ChapterDeaths; // +0x1dc
+    public int Focused; // +0x1e0
+    public fixed int _SpellTimesRaw[20]; // +0x1e4
+    public int NewRun; // +0x234
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -915,28 +999,52 @@ public unsafe struct Th17Stage
     public ushort Rng;                            // +0x02
     public uint FrameCount;                       // +0x04
     public uint PackedLength;                     // +0x08
-    public fixed uint _unk_Unknown0c[0xa];        // +0x0c
+    public int XPositionRaw; // +0x0c
+    public int YPositionRaw; // +0x10
+    public int CurrentStage; // +0x14
+    public int StartingStage; // +0x18
+    public int Chapter; // +0x1c
+    public fixed uint _unk_Unknown20[3]; // +0x20
+    public int Character; // +0x2c
+    public int AnimalType; // +0x30
     public uint Score;                            // +0x34
-    public fixed uint _unk_Unknown38[3];          // +0x38
+    public int Difficulty; // +0x38
+    public int Continues; // +0x3c
+    public int StageRank; // +0x40
     public uint Graze;                            // +0x44
-    public fixed uint _unk_Unknown48[2];          // +0x48
+    public int ChapterGraze; // +0x48
+    public int SpellPracticeId; // +0x4c
     public uint MissCount;                        // +0x50
     public uint _unk_Unknown54;                   // +0x54
     public uint PointItems;                       // +0x58
     public uint Piv;                              // +0x5c
-    public fixed uint _unk_Unknown60[2];          // +0x60
+    public uint PivBase; // +0x60
+    public uint PivMax; // +0x64
     public uint Power;                            // +0x68
-    public fixed uint _unk_Unknown6c[3];          // +0x6c
+    public uint PowerMax; // +0x6c
+    public int PowerStep; // +0x70
+    public uint _unk_Unknown74; // +0x74
     public uint Lives;                            // +0x78
     public uint LifePieces;                       // +0x7c
-    public uint _unk_Unknown80;                   // +0x80
+    public int LifePieceTier; // +0x80
     public uint Bombs;                            // +0x84
     public uint BombPieces;                       // +0x88
-    public fixed uint _unk_Unknown8c[4];          // +0x8c
+    public int InitialBombs; // +0x8c
+    public int ChapterEnemyTotal; // +0x90
+    public int ChapterEnemiesDefeated; // +0x94
+    public int SpiritCount; // +0x98
     public fixed uint Spirits[5];                 // +0x9c
-    public fixed uint _unk_UnknownB0[0xc];        // +0xb0
-    public uint InitialRoarTime;                  // +0xe0
-    public fixed uint _unk_UnknownE4[0x1d];       // +0xe4
+    public int SpiritReserveCount; // +0xb0
+    public fixed int _SpiritReserve[5]; // +0xb4
+    public fixed int _RoarRewardAge[5]; // +0xc8
+    public fixed int _RoarCountdown[5]; // +0xdc
+    public uint _unk_Unknownf0; // +0xf0
+    public int RoarType; // +0xf4
+    public int RoarExtension; // +0xf8
+    public uint _RoarFlags; // +0xfc
+    public int Focused; // +0x100
+    public fixed int _SpellTimesRaw[20]; // +0x104
+    public uint _unk_Unknown154; // +0x154
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -1038,7 +1146,7 @@ public unsafe struct Th18TrialStage
 public unsafe struct Th20Stage
 {
     public uint StageNumber;                      // +0x00
-    public uint _unk_Unknown04;                   // +0x04
+    public uint Rng; // +0x04
     public uint FrameCount;                       // +0x08
     public uint PackedLength;                     // +0x0c
     public int XPositionRaw;                      // +0x10
@@ -1046,10 +1154,11 @@ public unsafe struct Th20Stage
     public uint _unk_Unknown18;                   // +0x18
     public fixed int _SpellTimesRaw[20];          // +0x1c
     public uint _unk_Unknown6c;                   // +0x6c
-    public uint Score;                            // +0x70
-    public fixed uint _unk_Unknown74[0xb];        // +0x74
+    public ulong Score; // +0x70
+    public fixed uint _unk_Unknown78[10]; // +0x78
     public uint Power;                            // +0xa0
-    public fixed uint _unk_UnknownA4[4];          // +0xa4
+    public fixed uint _unk_Unknowna4[3]; // +0xa4
+    public uint BasePointValue; // +0xb0
     public uint Piv;                              // +0xb4
     public uint _unk_UnknownB8;                   // +0xb8
     public uint YihenAttackGauge;                 // +0xbc
@@ -1079,7 +1188,11 @@ public unsafe struct Th20Stage
     public uint BombPieces;                       // +0x140
     public fixed uint _unk_Unknown144[4];         // +0x144
     public uint Graze;                            // +0x154
-    public fixed uint _unk_Unknown158[0x52];      // +0x158
+    public fixed uint _unk_Unknown158[64]; // +0x158
+    public int Continues; // +0x258
+    public fixed uint _unk_Unknown25c[15]; // +0x25c
+    public uint _StageFlags; // +0x298
+    public uint _unk_Unknown29c; // +0x29c
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -1525,7 +1638,11 @@ internal sealed class Th09Format : OldFormat<Th09Header, Th09StageHeader>
         {
             ["OpponentCharacter"] = new SemanticField(opponent.Character, opponent.Character, "Opponent.Character", 0x06),
             ["PlayerTypeP1"] = new SemanticField(header._PlayerType, header._PlayerType, "PlayerTypeP1", 0x07),
-            ["PlayerTypeP2"] = new SemanticField(opponent._PlayerType, opponent._PlayerType, "PlayerTypeP2", 0x07)
+            ["PlayerTypeP2"] = new SemanticField(opponent._PlayerType, opponent._PlayerType, "PlayerTypeP2", 0x07),
+            ["OpponentRng"] = new SemanticField(opponent.Rng, opponent.Rng, "Opponent.Rng", 0x04),
+            ["OpponentCpuLevel"] = new SemanticField(opponent.CpuLevel, opponent.CpuLevel, "Opponent.CpuLevel", 0x0a),
+            ["OpponentBackground"] = new SemanticField(opponent.Background, opponent.Background, "Opponent.Background", 0x0c),
+            ["OpponentExtendCount"] = new SemanticField(opponent.ExtendCount, opponent.ExtendCount, "Opponent.ExtendCount", 0x10)
         };
         return Stage(stageId, fields, raw, normalized, header, offset);
     }

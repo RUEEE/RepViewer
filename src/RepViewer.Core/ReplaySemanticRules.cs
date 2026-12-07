@@ -18,7 +18,7 @@ internal static class ReplaySemanticRules
                 .Select(index => System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(spiritBytes.AsSpan(index * 4, 4))).ToArray();
             return new SemanticField(spirits, spirits, fieldName, offset);
         }
-        if (rawValue is byte[] bytes && fieldName is "Name" or "Date" or "Magic")
+        if (rawValue is byte[] bytes && fieldName is "Name" or "Date" or "Magic" or "SpellName")
         {
             var end = Array.IndexOf(bytes, (byte)0);
             var payload = end < 0 ? bytes : bytes[..end];
@@ -31,8 +31,9 @@ internal static class ReplaySemanticRules
              fieldName.Equals("TotalScore", StringComparison.OrdinalIgnoreCase)) &&
             !RawScoreFormats.Contains(canonicalFormat) && TryUnsigned(rawValue, out var score))
             return new SemanticField(score * 10UL, rawValue, fieldName, offset);
-        if (fieldName.Equals("Timestamp", StringComparison.OrdinalIgnoreCase) && TryUnsigned(rawValue, out var timestamp) && timestamp <= uint.MaxValue)
-            return new SemanticField(DateTimeOffset.FromUnixTimeSeconds((long)timestamp), rawValue, fieldName, offset);
+        if (fieldName.Equals("Timestamp", StringComparison.OrdinalIgnoreCase) && TrySigned(rawValue, out var timestamp) &&
+            timestamp >= DateTimeOffset.MinValue.ToUnixTimeSeconds() && timestamp <= DateTimeOffset.MaxValue.ToUnixTimeSeconds())
+            return new SemanticField(DateTimeOffset.FromUnixTimeSeconds(timestamp), rawValue, fieldName, offset);
         if (canonicalFormat == "TH08" && fieldName == "SpellNumber" && TrySigned(rawValue, out var spellNumber))
             return new SemanticField(spellNumber + 1L, rawValue, fieldName, offset);
         if (canonicalFormat == "TH08" && fieldName == "YoukaiRate" && TrySigned(rawValue, out var youkaiRate))

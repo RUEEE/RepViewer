@@ -24,7 +24,7 @@ Thanks to the following projects:
 
 # RepViewer
 
-RepViewer 是一个面向东方 Project 录像文件（`.rpy`）的 Windows 查看器。当前版本为 **1.4.0.0**。
+RepViewer 是一个面向东方 Project 录像文件（`.rpy`）的 Windows 查看器。当前版本为 **1.5.0.0**。
 
 ## 功能
 
@@ -38,6 +38,12 @@ RepViewer 是一个面向东方 Project 录像文件（`.rpy`）的 Windows 查�
 - 支持中文/英文 YAML 展示配置、100%～200% 界面缩放以及插件开关。
 
 ## 更新记录
+
+### 1.5.0.0（2026-12-07）
+
+- 根据逆向资料补全 11 个作品的录像字段，包括关卡状态、游戏配置、练习标记和随机数种子。[字段变更表](docs/replay-field-updates.md)
+- TH11 魔理沙 B 的火力模式按原始值 0～4 显示为火、水、木、金、土。TH14 Stage `+0x84` 按原版程序行为显示为低速射击状态。
+- 按 64 位读取 TH12、TH15、TH17 正式版的录像时间戳，以及 TH20 的总体与关卡分数。
 
 ### 1.4.0.0（2026-11-27）
 
@@ -128,7 +134,7 @@ dotnet msbuild .\RepViewer.Portable.proj -t:Publish
 
 # RepViewer (English)
 
-RepViewer is a Windows viewer for Touhou Project replay files (`.rpy`). The current version is **1.4.0.0**.
+RepViewer is a Windows viewer for Touhou Project replay files (`.rpy`). The current version is **1.5.0.0**.
 
 ## Features
 
@@ -142,6 +148,12 @@ RepViewer is a Windows viewer for Touhou Project replay files (`.rpy`). The curr
 - Supports Chinese/English YAML presentation, 100%–200% interface scaling, and configurable plugins.
 
 ## Changelog
+
+### 1.5.0.0 (2026-12-07)
+
+- Identified replay fields across 11 games, including stage state, game configuration, practice flags, and RNG seeds. [Field changes](docs/replay-field-updates.md)
+- TH11 displays Marisa B's five weapon modes as FIRE, WATER, WOOD, METAL, and EARTH. TH14 displays stage offset `+0x84` as the focused shot state, matching the original executable.
+- Reads 64-bit timestamps in the full versions of TH12, TH15, and TH17, and 64-bit overall and stage scores in TH20.
 
 ### 1.4.0.0 (2026-11-27)
 

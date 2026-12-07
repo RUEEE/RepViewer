@@ -117,6 +117,61 @@ ui:
     14: ↓↔︎
     15: ↕‌↔︎
 fields:
+  ExtendCount: 奖残次数
+  ClearState: 通关状态
+  SpellName: 符卡名称
+  StagePractice: 关卡练习标记
+  GameMode: 游戏模式
+  VersusMode: 对战模式
+  PlayerHealthP1: P1 血量设置
+  PlayerHealthP2: P2 血量设置
+  Background: 背景编号
+  CpuLevel: CPU 等级
+  OpponentBackground: 对手背景编号
+  OpponentCpuLevel: 对手 CPU 等级
+  OpponentExtendCount: 对手奖残次数
+  OpponentRng: 对手随机数种子
+  ScoreUnits: 分数个位
+  ExtendIndex: 奖残索引
+  Focused:
+    label: 低速射击状态
+    values:
+      0: 高速
+      1: 低速
+  ReplayModeFlags: 录像模式标志
+  SelectedSpellId: 选中符卡 ID
+  Difficulty:
+    label: 难度
+    values:
+      0: Easy
+      1: Normal
+      2: Hard
+      3: Lunatic
+      4: Extra
+  PivBase: 基础点值
+  PowerStep: 灵力步长
+  AlternatingPieces: 交替碎片状态
+  Chapter: 章节
+  ChapterCount: 章节计数
+  ChapterDeaths: 章节 Miss 数
+  ChapterEnemiesDefeated: 章节敌人击破数
+  ChapterEnemyTotal: 章节敌人总数
+  ChapterValue: 章节点值
+  CheckpointPower: 检查点灵力
+  CurrentStage: 当前关编号
+  NewRun: 新局标记
+  RunClock: 本局累计计时
+  StageFrame: 关卡帧号
+  StartingStage: 起始关编号
+  AnimalType: 动物灵类型
+  ChapterGraze: 章节擦弹数
+  InitialBombs: 初始 Bomb 数
+  LifePieceTier: 残机碎片门槛档位
+  RoarExtension: 暴走延长量
+  RoarType: 暴走类型
+  SpiritCount: 持有动物灵数
+  SpiritReserveCount: 备用动物灵数
+  BasePointValue: 蓝点基础点值
   Name: 玩家名
   Date: 录像日期
   Timestamp:
