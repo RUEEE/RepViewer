@@ -254,6 +254,72 @@ internal sealed class ExtensionDataDialog : Window
     private sealed record ExtensionRow(string Name, int Offset, int Length, string Value, byte[] Data) { public string OffsetText => $"0x{Offset:X}"; }
 }
 
+internal sealed class ReplayFieldDetailsDialog : Window
+{
+    public ReplayFieldDetailsDialog(ReplayPropertyNode node, string path, string title, byte[] raw, PresentationCatalog presentation)
+    {
+        Title = title; Width = 850; Height = 540; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        var panel = new DockPanel { Margin = new Thickness(10) };
+        var rawButton = new Button { Content = presentation.Text("dialog.raw.title"), HorizontalAlignment = HorizontalAlignment.Right,
+            Margin = new Thickness(0, 8, 0, 0), Padding = new Thickness(10, 3, 10, 3) };
+        rawButton.Click += (_, _) => new RawDataDialog(title, raw, presentation) { Owner = this }.ShowDialog();
+        DockPanel.SetDock(rawButton, Dock.Bottom);
+        panel.Children.Add(rawButton);
+
+        var grid = new DataGrid { IsReadOnly = true, AutoGenerateColumns = false, CanUserAddRows = false };
+        if (node.SemanticValue is ReplayFixedPoint[] points)
+        {
+            Column("#", nameof(PointRow.Index), 65);
+            Column(presentation.Text("column.offset"), nameof(PointRow.Offset), 100);
+            Column("X (px)", nameof(PointRow.X), 120);
+            Column("Y (px)", nameof(PointRow.Y), 120);
+            grid.ItemsSource = points.Select((point, index) =>
+                new PointRow(index + 1, $"+0x{node.Offset.GetValueOrDefault() + index * 8:X}",
+                    point.XInPixels.ToString("0.00", CultureInfo.CurrentCulture),
+                    point.YInPixels.ToString("0.00", CultureInfo.CurrentCulture))).ToArray();
+        }
+        else if (node.SemanticValue is Array elements)
+        {
+            Column("#", nameof(ArrayRow.Index), 65);
+            Column(presentation.Text("column.offset"), nameof(ArrayRow.Offset), 100);
+            Column(presentation.Text("column.value"), nameof(ArrayRow.Value), 180);
+            var elementSize = elements.Length == 0 ? 0 : raw.Length / elements.Length;
+            grid.ItemsSource = elements.Cast<object>().Select((value, index) =>
+                new ArrayRow(index + 1, $"+0x{node.Offset.GetValueOrDefault() + index * elementSize:X}",
+                    Convert.ToString(value, CultureInfo.CurrentCulture) ?? "")).ToArray();
+        }
+        else
+        {
+            Column(presentation.Text("column.field"), nameof(DetailRow.Label), 155);
+            Column(presentation.Text("column.rawField"), nameof(DetailRow.RawField), 160);
+            Column(presentation.Text("column.value"), nameof(DetailRow.Value), 230);
+            Column(presentation.Text("column.raw"), nameof(DetailRow.Raw), 250);
+            grid.ItemsSource = node.Children.Select(child =>
+            {
+                var field = presentation.Display($"{path}.{child.Name}", child.SemanticValue, child.RawValue, child.SourceFieldName, child.Offset);
+                var value = child.SemanticValue switch
+                {
+                    byte[] bytes => Convert.ToHexString(bytes),
+                    Array array => DisplayFormatter.FormatRaw(array),
+                    _ => field.Text
+                };
+                var rawValue = field.RawValue is byte[] data ? Convert.ToHexString(data) : DisplayFormatter.FormatRaw(field.RawValue);
+                return new DetailRow(field.Label, field.RawField, value, rawValue);
+            }).ToArray();
+        }
+        DataGridFeatures.EnableCopy(grid, presentation);
+        panel.Children.Add(grid);
+        Content = panel;
+
+        void Column(string label, string property, double width) => grid.Columns.Add(new DataGridTextColumn
+        { Header = label, Binding = new System.Windows.Data.Binding(property), Width = width, CanUserSort = false });
+    }
+
+    private sealed record DetailRow(string Label, string RawField, string Value, string Raw);
+    private sealed record PointRow(int Index, string Offset, string X, string Y);
+    private sealed record ArrayRow(int Index, string Offset, string Value);
+}
+
 internal sealed class RawDataDialog : Window
 {
     public RawDataDialog(string name, byte[] data, PresentationCatalog presentation)

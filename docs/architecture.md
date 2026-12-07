@@ -42,6 +42,8 @@ Error thumbnails are a cross-game requirement: Core recovery and bug detection m
 
 The desktop UI uses an outer `General / Stage 1 ... Stage N` tab strip. A stage page is created lazily when first selected and contains inner tabs emitted by plugins: stage properties, per-frame keys, FPS samples, FPS chart and direction transitions.
 
+Large structured fields occupy one row displaying `...`. Double-clicking opens a typed detail table, or a raw view when the configuration layout is opaque. TH08 and TH10 configurations expose their known subfields while preserving the complete raw block and reserved bytes; TH07 and TH09 configurations remain raw. TH10 player history and option coordinates retain the original signed fixed-point X/Y pairs (hundredths of a pixel).
+
 Charts are rendered by the reusable `InteractiveLineChart`. Plugin output supplies numeric series, units and stage boundaries; the control owns axes, adaptive major/minor grids, average lines, stage separators, wheel zoom and drag panning.
 
 Repairs use `IReplayRepairPlugin`, separate from `IReplayViewPlugin`. A repair plugin can diagnose a replay and optionally return replacement bytes, but it cannot write files. The App owns risk confirmation, destination selection, saving and reparsing verification. This prevents third-party repair logic from silently overwriting the source replay. The built-in TH07/08/09 compatibility plugin currently diagnoses only because the inverse compressor/encrypter is not yet verified.

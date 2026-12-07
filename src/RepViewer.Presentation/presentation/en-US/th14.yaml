@@ -11,7 +11,12 @@ fields:
       0: A
       1: B
   NormalFragmentCount: Normal reward count
-  ScoreFromPoc: ScoreFromPoc
+  PocComboTotal: Pending collection combo score base
+  PocComboCount: Collection combo item count
+  PocComboTimer: Collection combo timer
+  PocComboPositionX: Collection combo X position
+  PocComboPositionY: Collection combo Y position
+  PocComboPositionZ: Collection combo Z position
   Power:
     label: Power
     format: decimal

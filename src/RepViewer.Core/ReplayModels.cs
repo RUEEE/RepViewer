@@ -39,6 +39,7 @@ public sealed class ReplayPropertyNode
     public string SourceFieldName { get; init; } = "";
     public int? Offset { get; init; }
     public bool IsUnknown { get; init; }
+    public bool HasDetails { get; init; }
     public List<ReplayPropertyNode> Children { get; } = [];
 
     public int ArrayLength => SemanticValue switch
@@ -46,6 +47,14 @@ public sealed class ReplayPropertyNode
         System.Collections.ICollection collection => collection.Count,
         _ => Children.Count
     };
+}
+
+/// <summary>TH10 gameplay coordinates, stored as signed hundredths of a pixel.</summary>
+[System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential, Pack = 1)]
+public readonly record struct ReplayFixedPoint(int X, int Y)
+{
+    public decimal XInPixels => X / 100m;
+    public decimal YInPixels => Y / 100m;
 }
 
 /// <summary>

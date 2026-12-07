@@ -1,4 +1,24 @@
 fields:
+  general.Configuration.Controller: Controller buttons
+  general.Configuration.Reserved12: Reserved word
+  general.Configuration.Version: Configuration version
+  general.Configuration.PadX: Controller X-axis threshold
+  general.Configuration.PadY: Controller Y-axis threshold
+  general.Configuration.Lives: Starting lives
+  general.Configuration.Bombs: Starting bombs
+  general.Configuration.Color16: 16-bit color mode
+  general.Configuration.Music: Music
+  general.Configuration.Sounds: Sound effects
+  general.Configuration.Difficulty: Difficulty
+  general.Configuration.Windowed: Windowed mode
+  general.Configuration.FrameSkip: Frame skip
+  general.Configuration.Effects: Effects
+  general.Configuration.SlowMode: Slow mode
+  general.Configuration.ShotSlow: Focus while shooting
+  general.Configuration.MusicVolume: Music volume
+  general.Configuration.SoundVolume: Sound volume
+  general.Configuration.Reserved29: Reserved bytes
+  general.Configuration.Options: Option flags
   Character:
     label: Character
     values:

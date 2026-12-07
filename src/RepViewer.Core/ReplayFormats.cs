@@ -278,7 +278,7 @@ public unsafe struct Th07Header
     public fixed byte Name[12]; // +0x0a
     public ushort _ReplayVersion; // +0x16
     public uint Score;                            // +0x18
-    public fixed byte _Configuration[56]; // +0x1c
+    [ReplayDetails] public fixed byte Configuration[56]; // +0x1c
     public fixed uint _unk_Unknown54[8]; // +0x54
     public float _SlowRate2; // +0x74
     public float SlowRate;                        // +0x78
@@ -320,12 +320,24 @@ public unsafe struct Th08Header
     public fixed byte SpellName[48]; // +0x16
     public ushort _MajorVersion; // +0x46
     public int Score;                             // +0x48 (stored in tens)
-    public fixed byte _ConfigurationBeforeShotSlow[38]; // +0x4c
-    public byte ShotSlow;                         // +0x72 (boolean flag)
-    public fixed byte _ConfigurationAfterShotSlow[21]; // +0x73
+    [ReplayDetails] public Th08Configuration Configuration; // +0x4c
     public fixed uint _unk_Unknown88[10]; // +0x88
     public float SlowRate;                        // +0xb0
     public sbyte ClearState; // +0xb4
+}
+
+[StructLayout(LayoutKind.Sequential, Pack = 1)]
+public unsafe struct Th08Configuration
+{
+    public fixed short Controller[9];
+    public ushort Reserved12;
+    public int Version;
+    public short PadX, PadY;
+    public byte Lives, Bombs, Color16, Music, Sounds, Difficulty, Windowed, FrameSkip;
+    public byte Effects, SlowMode, ShotSlow;
+    public sbyte MusicVolume, SoundVolume;
+    public fixed byte Reserved29[15];
+    public uint Options;
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -358,7 +370,7 @@ public unsafe struct Th09Header
     public fixed byte Name[9];                    // +0x0e
     public byte Rank;                             // +0x17
     public uint _unk_Unknown18; // +0x18
-    public fixed byte _Configuration[204]; // +0x1c
+    [ReplayDetails] public fixed byte Configuration[204]; // +0x1c
     public fixed uint _unk_Unknowne8[15]; // +0xe8
     public byte GameMode; // +0x124
     public byte VersusMode; // +0x125
@@ -388,20 +400,7 @@ public unsafe struct Th10Header
     public fixed byte Name[0xc];                  // +0x00
     public uint Timestamp;                        // +0x0c
     public uint TotalScore;                       // +0x10
-    public int _ConfigVersion; // +0x14
-    public fixed ushort _ConfigKeys[9]; // +0x18
-    public ushort _ConfigAxisX; // +0x2a
-    public ushort _ConfigAxisY; // +0x2c
-    public byte _ConfigColorDepth; // +0x2e
-    public byte _ConfigMusic; // +0x2f
-    public byte _ConfigSoundEffects; // +0x30
-    public byte _ConfigWindowed; // +0x31
-    public byte _ConfigFrameSkip; // +0x32
-    public byte _unk_Unknown33; // +0x33
-    public sbyte _ConfigMusicVolume; // +0x34
-    public sbyte _ConfigEffectsVolume; // +0x35
-    public fixed byte _unk_Unknown36[14]; // +0x36
-    public uint _ConfigDisplayFlags; // +0x44
+    [ReplayDetails] public Th10Configuration Configuration; // +0x14
     public float SlowRate;                        // +0x48
     public uint StageCount;                       // +0x4c
     public uint Character;                        // +0x50
@@ -409,6 +408,19 @@ public unsafe struct Th10Header
     public uint Rank;                             // +0x58
     public uint Clear;                            // +0x5c
     public int ScoreUnits; // +0x60
+}
+
+[StructLayout(LayoutKind.Sequential, Pack = 1)]
+public unsafe struct Th10Configuration
+{
+    public uint Version;
+    public fixed ushort Keys[9];
+    public ushort AxisX, AxisY;
+    public byte ColorDepth, Music, SoundEffects, Windowed, FrameSkip, UnknownOption5;
+    public sbyte MusicVolume, EffectsVolume;
+    public byte UnknownMode;
+    public fixed byte Reserved[13];
+    public uint DisplayFlags;
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -568,7 +580,9 @@ public unsafe struct Th15Header
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
 public unsafe struct Th16Header
 {
-    public fixed byte Name[0xc];                  // +0x00
+    public fixed byte Name[10];                   // +0x00
+    public byte ReplayModeFlags;                  // +0x0a
+    public byte _unk_Unknown0b;                   // +0x0b
     public uint Timestamp;                        // +0x0c
     public uint _unk_Unknown10;                   // +0x10
     public uint TotalScore;                       // +0x14
@@ -576,11 +590,12 @@ public unsafe struct Th16Header
     public float SlowRate;                        // +0x7c
     public uint StageCount;                       // +0x80
     public uint Character;                        // +0x84
-    public uint _unk_Unknown88;                   // +0x88
+    public int ShotAux;                           // +0x88
     public uint Rank;                             // +0x8c
     public uint Clear;                            // +0x90
-    public fixed uint _unk_Unknown94[2];          // +0x94
-    public uint ShotType;                         // +0x9c
+    public int Continues;                         // +0x94
+    public int SpellPracticeId;                   // +0x98
+    public uint ShotType;                         // +0x9c (season)
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -739,16 +754,22 @@ public unsafe struct Th10Stage
     public int StageRank; // +0x20
     public int XPositionRaw;                      // +0x24
     public int YPositionRaw;                      // +0x28
-    public fixed int _PlayerHistoryPosition[33 * 2]; // +0x2c (33 signed X/Y pairs)
-    public fixed int _OptionTargets[8]; // +0x134
-    public fixed int _OptionPositions[8]; // +0x154
-    public fixed int _OptionOffsets[8]; // +0x174
-    public fixed int _OptionFocusedOffsets[8]; // +0x194
+    [ReplayDetails] public Th10HistoryPoints PlayerHistoryPosition; // +0x2c
+    [ReplayDetails] public Th10OptionPoints OptionTargets; // +0x134
+    [ReplayDetails] public Th10OptionPoints OptionPositions; // +0x154
+    [ReplayDetails] public Th10OptionPoints OptionOffsets; // +0x174
+    [ReplayDetails] public Th10OptionPoints OptionFocusedOffsets; // +0x194
     public int ScoreUnits; // +0x1b4
     public int ExtendIndex; // +0x1b8
     public int Focused; // +0x1bc
     public uint _StageFlags; // +0x1c0
 }
+
+[InlineArray(33)]
+public struct Th10HistoryPoints { private ReplayFixedPoint _element0; }
+
+[InlineArray(4)]
+public struct Th10OptionPoints { private ReplayFixedPoint _element0; }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
 public unsafe struct Th11Stage
@@ -887,8 +908,13 @@ public unsafe struct Th14Stage
     public uint ExtentCount;                      // +0x58
     public uint Bombs;                            // +0x5c
     public uint BombPieces;                       // +0x60
-    public uint ScoreFromPoc;                     // +0x64
-    public fixed uint _unk_Unknown68[6];          // +0x68
+    public int PocComboTotal;                     // +0x64
+    public uint _unk_Unknown68;                   // +0x68 (not part of the combo)
+    public int PocComboCount;                     // +0x6c
+    public int PocComboTimer;                     // +0x70
+    public float PocComboPositionX;               // +0x74
+    public float PocComboPositionY;               // +0x78
+    public float PocComboPositionZ;               // +0x7c
     public uint NormalFragmentCount;              // +0x80
     public int Focused; // +0x84
     public fixed int _SpellTimesRaw[20];          // +0x88
@@ -968,28 +994,58 @@ public unsafe struct Th16Stage
     public ushort Rng;                            // +0x02
     public uint FrameCount;                       // +0x04
     public uint PackedLength;                     // +0x08
-    public fixed uint _unk_Unknown0c[0xa];        // +0x0c
-    public uint Score;                            // +0x34
-    public uint Rank;                             // +0x38
-    public uint Continues;                        // +0x3c
-    public uint _unk_Unknown40;                   // +0x40
-    public uint Graze;                            // +0x44
-    public fixed uint _unk_Unknown48[2];          // +0x48
-    public uint MissCount;                        // +0x50
-    public uint PointItems;                       // +0x54
-    public uint _unk_Unknown58;                   // +0x58
-    public uint Piv;                              // +0x5c
-    public fixed uint _unk_Unknown60[2];          // +0x60
-    public uint Power;                            // +0x68
-    public fixed uint _unk_Unknown6c[3];          // +0x6c
-    public uint Lives;                            // +0x78
-    public uint LifePieces;                       // +0x7c
-    public uint _unk_Unknown80;                   // +0x80
-    public uint Bombs;                            // +0x84
-    public uint BombPieces;                       // +0x88
-    public uint SeasonPower;                      // +0x8c
-    public uint SeasonPowerMax;                   // +0x90
-    public fixed uint _unk_Unknown94[0x80];       // +0x94
+    public int XPositionRaw;                      // +0x0c
+    public int YPositionRaw;                      // +0x10
+    public int CurrentStage;                      // +0x14
+    public int StageCopy;                         // +0x18
+    public int CurrentSpellId;                    // +0x1c
+    public int GameFrame;                         // +0x20
+    public int StageFrame;                        // +0x24
+    public int Character;                         // +0x28
+    public int ShotAux;                           // +0x2c
+    public int Season;                            // +0x30
+    public uint Score;                            // +0x34 (score arithmetic treats these bits as unsigned)
+    public int Difficulty;                        // +0x38
+    public int Continues;                         // +0x3c
+    public int StageRank;                         // +0x40
+    public int Graze;                             // +0x44
+    public int TotalGraze;                        // +0x48
+    public int ReplaySlot;                        // +0x4c (practice selection state)
+    public int MissCount;                         // +0x50
+    public uint _unk_Unknown54;                   // +0x54
+    public int PointItems;                        // +0x58
+    public int Piv;                               // +0x5c
+    public int PivBase;                           // +0x60
+    public int PivMax;                            // +0x64
+    public int Power;                             // +0x68
+    public int PowerMax;                          // +0x6c
+    public int PowerStep;                         // +0x70
+    public uint _unk_Unknown74;                   // +0x74
+    public int Lives;                             // +0x78
+    public int LifePieces;                        // +0x7c
+    public int ExtendIndex;                       // +0x80
+    public int Bombs;                             // +0x84
+    public int BombPieces;                        // +0x88
+    public int SeasonPower;                       // +0x8c
+    public int SeasonPowerMax;                    // +0x90
+    [ReplayDetails] public fixed int SeasonSteps[8];      // +0x94
+    public fixed uint _unk_UnknownB4[2];          // +0xb4
+    [ReplayDetails] public fixed int SeasonThresholds[8]; // +0xbc
+    public fixed uint _unk_UnknownDC[2];          // +0xdc
+    public int PocComboTotal;                     // +0xe4
+    public uint _unk_UnknownE8;                   // +0xe8
+    public int PocComboCount;                     // +0xec
+    public int PocComboIndicator;                 // +0xf0
+    public float PocComboPositionX;               // +0xf4
+    public float PocComboPositionY;               // +0xf8
+    public float PocComboPositionZ;               // +0xfc
+    public int BombFragmentItems;                 // +0x100
+    public int EnemyBonusPending;                 // +0x104
+    public int EnemyBonus;                        // +0x108
+    public fixed uint _unk_Unknown10c[0x4c];       // +0x10c
+    public int Focused;                           // +0x23c
+    public fixed int _SpellTimesRaw[20];          // +0x240
+    public uint StageFlags;                       // +0x290 (bit 0: new game)
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]

@@ -4,6 +4,9 @@ using System.Runtime.InteropServices;
 
 namespace RepViewer.Core;
 
+[AttributeUsage(AttributeTargets.Field)]
+internal sealed class ReplayDetailsAttribute : Attribute { }
+
 public sealed class ReplayDocument
 {
     private ReplayDocument(ReplayIdentity identity, ReplayPropertyNode general, ReplayPropertyNode stageRoot,
@@ -123,6 +126,11 @@ internal sealed class ReplayPropertyTreeBuilder
         {
             if (field.Name.StartsWith("_", StringComparison.Ordinal) || hidden.Contains(field.Name)) continue;
             var offset = Marshal.OffsetOf(type, field.Name).ToInt32();
+            if (!remaining.ContainsKey(field.Name) && field.IsDefined(typeof(ReplayDetailsAttribute)))
+            {
+                yield return DetailsNode(rawStruct, field, offset);
+                continue;
+            }
             var value = remaining.Remove(field.Name, out var mapped) ? mapped : StructFieldValue(rawStruct, field, offset);
             if (value is not SemanticField)
                 value = ReplaySemanticRules.Convert(_formatId, field.Name, value, offset);
@@ -142,9 +150,44 @@ internal sealed class ReplayPropertyTreeBuilder
     {
         var fixedBuffer = field.GetCustomAttribute<FixedBufferAttribute>();
         if (fixedBuffer is null) return field.GetValue(rawStruct);
-        var method = typeof(StructMarshal).GetMethod(nameof(StructMarshal.ToBytes))!;
-        var data = (byte[])method.MakeGenericMethod(rawStruct.GetType()).Invoke(null, [rawStruct])!;
+        var data = Bytes(rawStruct);
         return data.AsSpan(offset, fixedBuffer.Length * Marshal.SizeOf(fixedBuffer.ElementType)).ToArray();
+    }
+
+    private static byte[] Bytes(object value) =>
+        (byte[])typeof(StructMarshal).GetMethod(nameof(StructMarshal.ToBytes))!.MakeGenericMethod(value.GetType()).Invoke(null, [value])!;
+
+    private static ReplayPropertyNode DetailsNode(object owner, FieldInfo field, int offset)
+    {
+        var value = StructFieldValue(owner, field, offset)!;
+        var raw = value as byte[] ?? Bytes(value);
+        if (field.FieldType.GetCustomAttribute<InlineArrayAttribute>() is not null)
+        {
+            // The only replay inline arrays currently exposed are fixed-point X/Y pairs.
+            var points = MemoryMarshal.Cast<byte, ReplayFixedPoint>(raw).ToArray();
+            return new ReplayPropertyNode { Name = field.Name, Kind = ReplayNodeType.Array, HasDetails = true,
+                SemanticValue = points, RawValue = raw, SourceFieldName = field.Name, Offset = offset };
+        }
+        if (field.GetCustomAttribute<FixedBufferAttribute>() is { } fixedBuffer && fixedBuffer.ElementType != typeof(byte))
+        {
+            return new ReplayPropertyNode { Name = field.Name, Kind = ReplayNodeType.Array, HasDetails = true,
+                SemanticValue = StructValueFormatter.FormatFixedBuffer(raw, fixedBuffer.ElementType), RawValue = raw,
+                SourceFieldName = field.Name, Offset = offset };
+        }
+
+        var node = new ReplayPropertyNode { Name = field.Name, Kind = ReplayNodeType.Group, HasDetails = true,
+            RawValue = raw, SourceFieldName = field.Name, Offset = offset };
+        if (value is byte[]) return node;
+        var type = field.FieldType;
+        foreach (var member in type.GetFields(BindingFlags.Instance | BindingFlags.Public).OrderBy(f => Marshal.OffsetOf(type, f.Name).ToInt32()))
+        {
+            var localOffset = Marshal.OffsetOf(type, member.Name).ToInt32();
+            var stored = StructFieldValue(value, member, localOffset);
+            var semantic = stored is byte[] bytes && member.GetCustomAttribute<FixedBufferAttribute>() is { } buffer
+                ? StructValueFormatter.FormatFixedBuffer(bytes, buffer.ElementType) : stored;
+            node.Children.Add(Node(member.Name, new SemanticField(semantic, stored), (member.Name, offset + localOffset)));
+        }
+        return node;
     }
 
     private static int RawLength(object? value) => value switch

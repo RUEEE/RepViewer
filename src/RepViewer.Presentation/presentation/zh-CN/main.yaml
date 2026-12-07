@@ -117,6 +117,7 @@ ui:
     14: ↓↔︎
     15: ↕‌↔︎
 fields:
+  Configuration: 游戏配置
   ExtendCount: 奖残次数
   ClearState: 通关状态
   SpellName: 符卡名称

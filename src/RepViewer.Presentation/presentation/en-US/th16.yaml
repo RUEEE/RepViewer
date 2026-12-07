@@ -1,4 +1,32 @@
 fields:
+  StageCopy: Stage copy
+  CurrentStage: Current stage
+  CurrentSpellId: Current spell ID
+  GameFrame: Game frame
+  StageFrame: Stage frame
+  ShotAux: Shot index offset
+  SpellPracticeId: Spell practice ID
+  TotalGraze: Total graze
+  ReplaySlot: Replay selection state
+  PivMax: Maximum point value
+  PowerMax: Maximum power
+  SeasonSteps: Season gauge steps
+  SeasonThresholds: Season gauge thresholds
+  PocComboTotal: Automatic collection score base
+  PocComboCount: Automatic collection count
+  PocComboIndicator: Automatic collection indicator
+  PocComboPositionX: Automatic collection X position
+  PocComboPositionY: Automatic collection Y position
+  PocComboPositionZ: Automatic collection Z position
+  BombFragmentItems: Bomb fragment item count
+  EnemyBonusPending: Pending enemy defeat bonus
+  EnemyBonus: Settled enemy defeat bonus
+  Season:
+    label: Sub-season
+    valuesFrom: ShotType
+  StageFlags:
+    label: Stage flags (bit 0: new game)
+    format: hex
   Character:
     label: Character
     values:

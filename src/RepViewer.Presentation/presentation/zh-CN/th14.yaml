@@ -11,7 +11,12 @@ fields:
       0: A
       1: B
   NormalFragmentCount: 普通奖励次数
-  ScoreFromPoc: ScoreFromPoc
+  PocComboTotal: 回收连击待结算基数
+  PocComboCount: 回收连击件数
+  PocComboTimer: 回收连击倒计时
+  PocComboPositionX: 回收连击坐标 X
+  PocComboPositionY: 回收连击坐标 Y
+  PocComboPositionZ: 回收连击坐标 Z
   Power:
     label: 灵力
     format: decimal

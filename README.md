@@ -24,7 +24,7 @@ Thanks to the following projects:
 
 # RepViewer
 
-RepViewer 是一个面向东方 Project 录像文件（`.rpy`）的 Windows 查看器。当前版本为 **1.5.0.0**。
+RepViewer 是一个面向东方 Project 录像文件（`.rpy`）的 Windows 查看器。当前版本为 **1.5.1.0**。
 
 ## 功能
 
@@ -38,6 +38,12 @@ RepViewer 是一个面向东方 Project 录像文件（`.rpy`）的 Windows 查�
 - 支持中文/英文 YAML 展示配置、100%～200% 界面缩放以及插件开关。
 
 ## 更新记录
+
+### 1.5.1.0（2026-12-07）
+
+- 根据 [eagler-touhou 的 TH16 逆向](https://github.com/Ritosa2333/eagler-touhou/commit/be694c456ca29b2629be4be4a16999cb0e8047b5) 补全关卡快照字段，区分难度与动态 Rank，并将点道具计数改为读取 Stage `+0x58`。子季节槽的步长与阈值可双击查看。[完整偏移表](docs/replay-field-updates.md#th16-新逆向字段)
+- TH07、TH08、TH09、TH10 的配置统一收纳到可双击的 `...` 行；TH08、TH10 展示已确认的子字段，所有配置均保留原始字节。
+- TH10 历史坐标及子机坐标按有符号定点 X/Y 对读取，详情按原始值 ÷ 100 显示像素。TH14 补全自动回收连击的计分基数、件数、倒计时和浮点坐标。
 
 ### 1.5.0.0（2026-12-07）
 
@@ -134,7 +140,7 @@ dotnet msbuild .\RepViewer.Portable.proj -t:Publish
 
 # RepViewer (English)
 
-RepViewer is a Windows viewer for Touhou Project replay files (`.rpy`). The current version is **1.5.0.0**.
+RepViewer is a Windows viewer for Touhou Project replay files (`.rpy`). The current version is **1.5.1.0**.
 
 ## Features
 
@@ -148,6 +154,12 @@ RepViewer is a Windows viewer for Touhou Project replay files (`.rpy`). The curr
 - Supports Chinese/English YAML presentation, 100%–200% interface scaling, and configurable plugins.
 
 ## Changelog
+
+### 1.5.1.0 (2026-12-07)
+
+- Expanded TH16 stage snapshots using [eagler-touhou's reverse engineering](https://github.com/Ritosa2333/eagler-touhou/commit/be694c456ca29b2629be4be4a16999cb0e8047b5). Difficulty and dynamic rank are separate, and the point-item count is now read at stage offset `+0x58`. Double-click the season gauge steps and thresholds to inspect them. [Offset table](docs/replay-field-updates.md#th16-新逆向字段)
+- Grouped TH07, TH08, TH09, and TH10 configuration blocks into double-clickable `...` rows. TH08 and TH10 show decoded subfields; all four retain the original bytes.
+- TH10 player history and option coordinates preserve signed fixed-point X/Y pairs and display pixels in the detail view (stored value ÷ 100). TH14 now exposes the collection combo's score base, count, timer, and floating-point position.
 
 ### 1.5.0.0 (2026-12-07)
 

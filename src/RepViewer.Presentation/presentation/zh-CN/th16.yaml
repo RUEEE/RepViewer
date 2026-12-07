@@ -1,4 +1,32 @@
 fields:
+  StageCopy: 关卡副本
+  CurrentStage: 当前关卡
+  CurrentSpellId: 当前符卡 ID
+  GameFrame: 全局帧计数
+  StageFrame: 关卡帧计数
+  ShotAux: 机体索引附加量
+  SpellPracticeId: 符卡练习 ID
+  TotalGraze: 累计擦弹
+  ReplaySlot: 回放选择状态
+  PivMax: 点值上限
+  PowerMax: 灵力上限
+  SeasonSteps: 子季节槽步长
+  SeasonThresholds: 子季节槽阈值
+  PocComboTotal: 自动回收累计分值
+  PocComboCount: 自动回收件数
+  PocComboIndicator: 自动回收提示计数
+  PocComboPositionX: 自动回收坐标 X
+  PocComboPositionY: 自动回收坐标 Y
+  PocComboPositionZ: 自动回收坐标 Z
+  BombFragmentItems: 炸弹碎片道具计数
+  EnemyBonusPending: 待结算击破奖励
+  EnemyBonus: 已结算击破奖励
+  Season:
+    label: 子季节
+    valuesFrom: ShotType
+  StageFlags:
+    label: 关卡标志（bit 0：新局）
+    format: hex
   Character:
     label: 角色
     values:

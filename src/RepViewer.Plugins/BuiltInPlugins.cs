@@ -11,7 +11,8 @@ internal sealed class OverviewPlugin : IReplayViewPlugin
     public IReadOnlyList<ReplayView> Create(ReplayPluginContext context)
     {
         var fields = context.StageIndex is { } index ? context.Presentation.Stage(context.Replay, index) : context.Presentation.General(context.Replay);
-        var rows = fields.Select(field => new ReplayViewRow(field.Path, [field.Label, field.RawField, field.Text, DisplayFormatter.FormatRaw(field.RawValue)])).ToArray();
+        var rows = fields.Select(field => new ReplayViewRow(field.Path, [field.Label, field.RawField, field.Text,
+            field.HasDetails ? "..." : DisplayFormatter.FormatRaw(field.RawValue)])).ToArray();
         return [new ReplayView("overview", context.StageIndex is null ? "section.general" : "section.stage", ReplayViewKind.Properties,
             [new("field", context.Presentation.Text("column.field")), new("rawField", context.Presentation.Text("column.rawField")),
              new("value", context.Presentation.Text("column.value")), new("raw", context.Presentation.Text("column.raw"))], rows,

@@ -12,7 +12,7 @@ namespace RepViewer.App;
 
 public partial class MainWindow : Window
 {
-    private static readonly string ApplicationVersion = typeof(MainWindow).Assembly.GetName().Version?.ToString(4) ?? "1.5.0.0";
+    private static readonly string ApplicationVersion = typeof(MainWindow).Assembly.GetName().Version?.ToString(4) ?? "1.5.1.0";
     private readonly ReplayPluginHost _plugins = new();
     private readonly DirectionPunishmentTable _punishment = DirectionPunishmentTable.CreateDefault();
     private HashSet<string> _enabledPlugins;
@@ -206,7 +206,15 @@ public partial class MainWindow : Window
             {
                 var name = selected.Id[(selected.Id.LastIndexOf('.') + 1)..];
                 var node = propertyRoot?.Children.FirstOrDefault(child => child.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
-                if (node?.SemanticValue is IEnumerable<ReplaySpellTime> spellTimes)
+                if (node is { HasDetails: true, RawValue: byte[] raw })
+                {
+                    Window dialog = node.Children.Count == 0 && node.Kind != ReplayNodeType.Array
+                        ? new RawDataDialog(selected.Field, raw, _presentation)
+                        : new ReplayFieldDetailsDialog(node, selected.Id, selected.Field, raw, _presentation);
+                    dialog.Owner = this;
+                    dialog.ShowDialog();
+                }
+                else if (node?.SemanticValue is IEnumerable<ReplaySpellTime> spellTimes)
                     new SpellTimesDialog(spellTimes, _presentation) { Owner = this }.ShowDialog();
                 else if (node?.SemanticValue is IEnumerable<ReplayCard> cards)
                     new CardsDialog(cards, _presentation.Field($"stage.{name}"), _presentation) { Owner = this }.ShowDialog();

@@ -1,4 +1,24 @@
 fields:
+  general.Configuration.Version: Configuration version
+  general.Configuration.Keys: Key mappings
+  general.Configuration.AxisX: Controller X-axis threshold
+  general.Configuration.AxisY: Controller Y-axis threshold
+  general.Configuration.ColorDepth: Color depth
+  general.Configuration.Music: Music
+  general.Configuration.SoundEffects: Sound effects
+  general.Configuration.Windowed: Windowed mode
+  general.Configuration.FrameSkip: Frame skip
+  general.Configuration.UnknownOption5: Unknown option
+  general.Configuration.MusicVolume: Music volume
+  general.Configuration.EffectsVolume: Effects volume
+  general.Configuration.UnknownMode: Unknown mode
+  general.Configuration.Reserved: Reserved bytes
+  general.Configuration.DisplayFlags: Display flags
+  PlayerHistoryPosition: Player position history
+  OptionTargets: Option targets
+  OptionPositions: Option positions
+  OptionOffsets: Option offsets
+  OptionFocusedOffsets: Focused option offsets
   Character:
     label: Character
     values:

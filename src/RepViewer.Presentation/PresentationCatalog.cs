@@ -6,7 +6,10 @@ using RepViewer.Core;
 namespace RepViewer.Presentation;
 
 public sealed record FieldPresentation(string Label, string? Format = null, IReadOnlyDictionary<string, string>? Values = null, string? ValuesFrom = null);
-public sealed record DisplayField(string Path, string Label, string RawField, string Text, object? SemanticValue, object? RawValue);
+public sealed record DisplayField(string Path, string Label, string RawField, string Text, object? SemanticValue, object? RawValue)
+{
+    public bool HasDetails { get; init; }
+}
 
 public sealed class PresentationCatalog
 {
@@ -47,15 +50,20 @@ public sealed class PresentationCatalog
     }
 
     public IEnumerable<DisplayField> General(ReplayDocument replay) =>
-        replay.General.Children.Where(node => !node.IsUnknown && node.Kind == ReplayNodeType.Value)
-            .Select(node => Display($"general.{node.Name}", node.SemanticValue, node.RawValue, node.SourceFieldName, node.Offset));
+        Fields(replay.General, "general");
 
     public IEnumerable<DisplayField> Stage(ReplayDocument replay, int index)
     {
-        var node = replay.StageRoot.Children[index];
-        return node.Children.Where(child => !child.IsUnknown && child.Kind == ReplayNodeType.Value)
-            .Select(child => Display($"stage.{child.Name}", child.SemanticValue, child.RawValue, child.SourceFieldName, child.Offset));
+        return Fields(replay.StageRoot.Children[index], "stage");
     }
+
+    private IEnumerable<DisplayField> Fields(ReplayPropertyNode parent, string scope) =>
+        parent.Children.Where(node => !node.IsUnknown && (node.Kind == ReplayNodeType.Value || node.HasDetails))
+            .Select(node =>
+            {
+                var display = Display($"{scope}.{node.Name}", node.SemanticValue, node.RawValue, node.SourceFieldName, node.Offset);
+                return node.HasDetails ? display with { Text = "...", HasDetails = true } : display;
+            });
 
     public static PresentationCatalog Load(string root, string locale, string gameId)
     {

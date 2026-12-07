@@ -1,4 +1,24 @@
 fields:
+  general.Configuration.Controller: 手柄按键
+  general.Configuration.Reserved12: 保留字
+  general.Configuration.Version: 配置版本
+  general.Configuration.PadX: 手柄 X 轴阈值
+  general.Configuration.PadY: 手柄 Y 轴阈值
+  general.Configuration.Lives: 初始残机
+  general.Configuration.Bombs: 初始炸弹
+  general.Configuration.Color16: 16 位色模式
+  general.Configuration.Music: 音乐
+  general.Configuration.Sounds: 音效
+  general.Configuration.Difficulty: 难度
+  general.Configuration.Windowed: 窗口模式
+  general.Configuration.FrameSkip: 跳帧
+  general.Configuration.Effects: 特效
+  general.Configuration.SlowMode: 处理落模式
+  general.Configuration.ShotSlow: 射击时低速
+  general.Configuration.MusicVolume: 音乐音量
+  general.Configuration.SoundVolume: 音效音量
+  general.Configuration.Reserved29: 保留字节
+  general.Configuration.Options: 选项位
   Character:
     label: 角色
     values:

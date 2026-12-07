@@ -1,4 +1,24 @@
 fields:
+  general.Configuration.Version: 配置版本
+  general.Configuration.Keys: 按键映射
+  general.Configuration.AxisX: 手柄 X 轴阈值
+  general.Configuration.AxisY: 手柄 Y 轴阈值
+  general.Configuration.ColorDepth: 色深
+  general.Configuration.Music: 音乐
+  general.Configuration.SoundEffects: 音效
+  general.Configuration.Windowed: 窗口模式
+  general.Configuration.FrameSkip: 跳帧
+  general.Configuration.UnknownOption5: 未确认选项
+  general.Configuration.MusicVolume: 音乐音量
+  general.Configuration.EffectsVolume: 音效音量
+  general.Configuration.UnknownMode: 未确认模式
+  general.Configuration.Reserved: 保留字节
+  general.Configuration.DisplayFlags: 显示选项位
+  PlayerHistoryPosition: 玩家历史坐标
+  OptionTargets: 子机目标坐标
+  OptionPositions: 子机当前坐标
+  OptionOffsets: 子机坐标偏移
+  OptionFocusedOffsets: 子机低速坐标偏移
   Character:
     label: 角色
     values:
